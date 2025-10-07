@@ -9,22 +9,8 @@ use thiserror::Error;
 /// any contract class to a deterministic address based on the class hash and salt.
 #[derive(Debug, Clone, Parser)]
 pub struct UdcArgs {
-    /// Universal Deployer Contract to use for deployment.
-    ///
-    /// Options:
-    /// - `legacy`: The original UDC at 0x041a78e741e5af2fec34b695679bc6891742439f7afb8484ecd7766661ad02bf (deprecated)
-    /// - `new`: The latest UDC at 0x02ceed65a4bd731034c01113685c831b01c15d7d432f71afb1cf1634b53a2125 (recommended)
-    /// - `<address>`: Use a custom UDC contract address (must start with 0x)
-    ///
-    /// Examples:
-    /// - `--udc new` (recommended)
-    /// - `--udc legacy` (for compatibility)
-    /// - `--udc 0x1234...` (for custom deployments)
-    #[clap(
-        long,
-        default_value = "new",
-        help = "Universal Deployer Contract to use for deployment. Options: 'legacy', 'new', or a hex address starting with `0x`."
-    )]
+    /// Universal Deployer Contract to use for deployment. Options: 'legacy' (deprecated), 'new' (recommended), or hex address starting with 0x.
+    #[clap(long, default_value = "new")]
     pub udc: String,
 }
 
