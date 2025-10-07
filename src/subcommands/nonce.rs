@@ -26,7 +26,7 @@ impl Nonce {
 
         // TODO: allow custom block
         let nonce = provider
-            .get_nonce(BlockId::Tag(BlockTag::Pending), address)
+            .get_nonce(BlockId::Tag(BlockTag::PreConfirmed), address)
             .await?;
 
         println!("{nonce}");

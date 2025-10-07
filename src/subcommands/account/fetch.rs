@@ -56,7 +56,7 @@ impl Fetch {
         let address = Felt::from_hex(&self.address)?;
 
         let class_hash = provider
-            .get_class_hash_at(BlockId::Tag(BlockTag::Pending), address)
+            .get_class_hash_at(BlockId::Tag(BlockTag::PreConfirmed), address)
             .await?;
 
         let known_class = match KNOWN_ACCOUNT_CLASSES
@@ -105,7 +105,7 @@ impl Fetch {
                             entry_point_selector: selector!("getPublicKey"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
 
@@ -123,7 +123,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_implementation"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
                 let signer = provider
@@ -133,7 +133,7 @@ impl Fetch {
                             entry_point_selector: selector!("getSigner"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
                 let guardian = provider
@@ -143,7 +143,7 @@ impl Fetch {
                             entry_point_selector: selector!("getGuardian"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
 
@@ -162,7 +162,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_implementation"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
                 let signers = provider
@@ -172,7 +172,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_signers"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?;
                 let multisig = provider
@@ -182,7 +182,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_multisig"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
 
@@ -234,7 +234,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_owner"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
                 let guardian = provider
@@ -244,7 +244,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_guardian"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
 
@@ -263,7 +263,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_signers"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?;
                 let multisig = provider
@@ -273,7 +273,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_multisig_threshold"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
 
@@ -320,7 +320,7 @@ impl Fetch {
                             entry_point_selector: selector!("get_public_key"),
                             calldata: vec![],
                         },
-                        BlockId::Tag(BlockTag::Pending),
+                        BlockId::Tag(BlockTag::PreConfirmed),
                     )
                     .await?[0];
 

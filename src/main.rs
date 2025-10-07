@@ -2,7 +2,7 @@ use anyhow::Result;
 use clap::{CommandFactory, Parser, Subcommand};
 use colored::Colorize;
 
-use crate::{provider::ProviderArgs, subcommands::*};
+use crate::{provider::ProviderArgs, subcommands::*, udc::UdcArgs};
 
 mod account;
 mod account_factory;
@@ -21,6 +21,7 @@ mod profile;
 mod provider;
 mod signer;
 mod subcommands;
+mod udc;
 mod utils;
 mod verbosity;
 

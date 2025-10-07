@@ -202,8 +202,11 @@ impl Declare {
 
                                 println!(
                                     "{} STRK",
-                                    format!("{}", felt_to_bigdecimal(estimated_fee, 18))
-                                        .bright_yellow(),
+                                    format!(
+                                        "{}",
+                                        felt_to_bigdecimal(Felt::from(estimated_fee), 18)
+                                    )
+                                    .bright_yellow(),
                                 );
                                 return Ok(());
                             }
@@ -289,7 +292,7 @@ impl Declare {
         P: Provider,
     {
         match provider
-            .get_class(BlockId::Tag(BlockTag::Pending), class_hash)
+            .get_class(BlockId::Tag(BlockTag::PreConfirmed), class_hash)
             .await
         {
             Ok(_) => {

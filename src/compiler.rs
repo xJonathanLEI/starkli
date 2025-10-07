@@ -53,7 +53,7 @@ pub struct CompilerBinary {
 }
 
 /// Statically linked Sierra compiler versions.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum LinkedCompilerVersion {
     V1_0_0,
     V1_1_1,
@@ -62,6 +62,7 @@ pub enum LinkedCompilerVersion {
     V2_5_4,
     V2_6_4,
     V2_9_4,
+    #[default]
     V2_12_0,
 }
 
@@ -292,12 +293,6 @@ impl MaybeUnknownSierraVersion {
                 patch,
             },
         }
-    }
-}
-
-impl Default for LinkedCompilerVersion {
-    fn default() -> Self {
-        Self::V2_12_0
     }
 }
 

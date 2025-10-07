@@ -438,7 +438,7 @@ impl AccountArgs {
             )
         };
 
-        account.set_block_id(BlockId::Tag(BlockTag::Pending));
+        account.set_block_id(BlockId::Tag(BlockTag::PreConfirmed));
 
         Ok(account)
     }

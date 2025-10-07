@@ -3,7 +3,7 @@ use std::{sync::Arc, time::Duration};
 use anyhow::Result;
 use clap::Parser;
 use colored::Colorize;
-use starknet::{contract::ContractFactory, core::types::Felt, macros::felt, signers::SigningKey};
+use starknet::{contract::ContractFactory, core::types::Felt, signers::SigningKey};
 
 use crate::{
     account::AccountArgs,
@@ -13,12 +13,8 @@ use crate::{
     fee::{FeeArgs, FeeSetting, TokenFeeSetting},
     utils::{felt_to_bigdecimal, print_colored_json, watch_tx},
     verbosity::VerbosityArgs,
-    ProviderArgs,
+    ProviderArgs, UdcArgs,
 };
-
-/// The default UDC address: 0x041a78e741e5af2fec34b695679bc6891742439f7afb8484ecd7766661ad02bf.
-const DEFAULT_UDC_ADDRESS: Felt =
-    felt!("0x041a78e741e5af2fec34b695679bc6891742439f7afb8484ecd7766661ad02bf");
 
 #[derive(Debug, Parser)]
 pub struct Deploy {
@@ -51,6 +47,8 @@ pub struct Deploy {
     ctor_args: Vec<String>,
     #[clap(flatten)]
     verbosity: VerbosityArgs,
+    #[clap(flatten)]
+    udc: UdcArgs,
 }
 
 impl Deploy {
@@ -79,8 +77,10 @@ impl Deploy {
 
         let account = self.account.into_account(provider.clone()).await?;
 
+        let udc = self.udc.try_into()?;
+
         // TODO: allow custom UDC
-        let factory = ContractFactory::new_with_udc(class_hash, account, DEFAULT_UDC_ADDRESS);
+        let factory = ContractFactory::new_with_udc(class_hash, account, udc);
 
         let deployed_address = factory
             .deploy_v3(ctor_args.clone(), salt, !self.not_unique)
@@ -116,7 +116,8 @@ impl Deploy {
 
                         eprintln!(
                             "{} STRK",
-                            format!("{}", felt_to_bigdecimal(estimated_fee, 18)).bright_yellow(),
+                            format!("{}", felt_to_bigdecimal(Felt::from(estimated_fee), 18))
+                                .bright_yellow(),
                         );
                         return Ok(());
                     }

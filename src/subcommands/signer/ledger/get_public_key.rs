@@ -1,5 +1,6 @@
 use anyhow::Result;
 use clap::Parser;
+use coins_ledger::transports::Ledger;
 use starknet::signers::{ledger::LedgerStarknetApp, DerivationPath};
 
 use crate::hd_path::DerivationPathParser;
@@ -21,7 +22,7 @@ pub struct GetPublicKey {
 
 impl GetPublicKey {
     pub async fn run(self) -> Result<()> {
-        let ledger = LedgerStarknetApp::new().await?;
+        let ledger = LedgerStarknetApp::<Ledger>::new().await?;
 
         if !self.no_display {
             eprintln!("Please confirm the public key on your Ledger");

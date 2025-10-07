@@ -58,7 +58,7 @@ impl Balance {
                     entry_point_selector: selector!("balanceOf"),
                     calldata: vec![account_address],
                 },
-                BlockId::Tag(BlockTag::Pending),
+                BlockId::Tag(BlockTag::PreConfirmed),
             )
             .await?;
 
