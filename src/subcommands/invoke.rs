@@ -119,8 +119,11 @@ impl Invoke {
 
                         println!(
                             "{} STRK",
-                            format!("{}", felt_to_bigdecimal(estimated_fee.overall_fee, 18))
-                                .bright_yellow(),
+                            format!(
+                                "{}",
+                                felt_to_bigdecimal(Felt::from(estimated_fee.overall_fee), 18)
+                            )
+                            .bright_yellow(),
                         );
                         return Ok(());
                     }

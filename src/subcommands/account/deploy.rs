@@ -129,7 +129,7 @@ impl Deploy {
                     provider.clone(),
                 )
                 .await?;
-                factory.set_block_id(BlockId::Tag(BlockTag::Pending));
+                factory.set_block_id(BlockId::Tag(BlockTag::PreConfirmed));
 
                 AnyAccountFactory::OpenZeppelin(factory)
             }
@@ -159,7 +159,7 @@ impl Deploy {
                     provider.clone(),
                 )
                 .await?;
-                factory.set_block_id(BlockId::Tag(BlockTag::Pending));
+                factory.set_block_id(BlockId::Tag(BlockTag::PreConfirmed));
 
                 AnyAccountFactory::Argent(factory)
             }
@@ -194,7 +194,7 @@ impl Deploy {
                                     provider.clone(),
                                 )
                                 .await?;
-                                factory.set_block_id(BlockId::Tag(BlockTag::Pending));
+                                factory.set_block_id(BlockId::Tag(BlockTag::PreConfirmed));
 
                                 AnyAccountFactory::Braavos(factory)
                             } // Reject other variants as we add more types
@@ -334,8 +334,11 @@ impl Deploy {
                         if fee_setting.is_estimate_only() {
                             println!(
                                 "{} STRK",
-                                format!("{}", felt_to_bigdecimal(estimated_fee.overall_fee, 18))
-                                    .bright_yellow(),
+                                format!(
+                                    "{}",
+                                    felt_to_bigdecimal(Felt::from(estimated_fee.overall_fee), 18)
+                                )
+                                .bright_yellow(),
                             );
                             return Ok(());
                         }
@@ -468,14 +471,15 @@ fn resolve_estimate_buffer<'a>(
     MaxFeeType,
     AccountDeploymentV3<'a, AnyAccountFactory<Arc<AnySigner>, Arc<ExtendedProvider>>>,
 )> {
-    let l1_gas = resolve_amount_buffer(l1_gas, estimated_fee.l1_gas_consumed)?;
-    let l2_gas = resolve_amount_buffer(l2_gas, estimated_fee.l2_gas_consumed)?;
-    let l1_data_gas = resolve_amount_buffer(l1_data_gas, estimated_fee.l1_data_gas_consumed)?;
+    let l1_gas = resolve_amount_buffer(l1_gas, estimated_fee.l1_gas_consumed.into())?;
+    let l2_gas = resolve_amount_buffer(l2_gas, estimated_fee.l2_gas_consumed.into())?;
+    let l1_data_gas =
+        resolve_amount_buffer(l1_data_gas, estimated_fee.l1_data_gas_consumed.into())?;
 
-    let l1_gas_price = resolve_amount_buffer(l1_gas_price, estimated_fee.l1_gas_price)?;
-    let l2_gas_price = resolve_amount_buffer(l2_gas_price, estimated_fee.l2_gas_price)?;
+    let l1_gas_price = resolve_amount_buffer(l1_gas_price, estimated_fee.l1_gas_price.into())?;
+    let l2_gas_price = resolve_amount_buffer(l2_gas_price, estimated_fee.l2_gas_price.into())?;
     let l1_data_gas_price =
-        resolve_amount_buffer(l1_data_gas_price, estimated_fee.l1_data_gas_price)?;
+        resolve_amount_buffer(l1_data_gas_price, estimated_fee.l1_data_gas_price.into())?;
 
     Ok((
         MaxFeeType::Estimated {

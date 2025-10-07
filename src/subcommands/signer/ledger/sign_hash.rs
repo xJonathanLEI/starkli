@@ -1,5 +1,6 @@
 use anyhow::Result;
 use clap::Parser;
+use coins_ledger::transports::Ledger;
 use colored::Colorize;
 use starknet::{
     core::types::Felt,
@@ -33,7 +34,7 @@ impl SignHash {
                 .bright_magenta()
         );
 
-        let ledger = LedgerStarknetApp::new().await?;
+        let ledger = LedgerStarknetApp::<Ledger>::new().await?;
 
         eprintln!("Please confirm the signing operation on your Ledger");
 

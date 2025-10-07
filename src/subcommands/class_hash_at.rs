@@ -26,7 +26,7 @@ impl ClassHashAt {
 
         // TODO: allow custom block
         let class_hash = provider
-            .get_class_hash_at(BlockId::Tag(BlockTag::Pending), address)
+            .get_class_hash_at(BlockId::Tag(BlockTag::PreConfirmed), address)
             .await?;
 
         println!("{class_hash:#064x}");

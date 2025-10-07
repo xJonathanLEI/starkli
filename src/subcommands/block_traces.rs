@@ -1,6 +1,6 @@
 use anyhow::Result;
 use clap::Parser;
-use starknet::{core::types::BlockId, providers::Provider};
+use starknet::{core::types::ConfirmedBlockId, providers::Provider};
 
 use crate::{
     block_id::BlockIdParser, utils::print_colored_json, verbosity::VerbosityArgs, ProviderArgs,
@@ -15,7 +15,7 @@ pub struct BlockTraces {
         default_value = "latest",
         help = "Block number, hash, or tag (latest/pending)"
     )]
-    block_id: BlockId,
+    block_id: ConfirmedBlockId,
     #[clap(flatten)]
     verbosity: VerbosityArgs,
 }

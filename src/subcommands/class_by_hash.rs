@@ -35,7 +35,7 @@ impl ClassByHash {
 
         // TODO: allow custom block
         let class = provider
-            .get_class(BlockId::Tag(BlockTag::Pending), class_hash)
+            .get_class(BlockId::Tag(BlockTag::PreConfirmed), class_hash)
             .await?;
 
         if self.parse {

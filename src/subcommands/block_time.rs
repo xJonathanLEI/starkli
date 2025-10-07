@@ -2,7 +2,7 @@ use anyhow::Result;
 use chrono::{TimeZone, Utc};
 use clap::Parser;
 use starknet::{
-    core::types::{BlockId, MaybePendingBlockWithTxHashes},
+    core::types::{BlockId, MaybePreConfirmedBlockWithTxHashes},
     providers::Provider,
 };
 
@@ -42,8 +42,8 @@ impl BlockTime {
 
         let block = provider.get_block_with_tx_hashes(self.block_id).await?;
         let timestamp = match block {
-            MaybePendingBlockWithTxHashes::Block(block) => block.timestamp,
-            MaybePendingBlockWithTxHashes::PendingBlock(block) => block.timestamp,
+            MaybePreConfirmedBlockWithTxHashes::Block(block) => block.timestamp,
+            MaybePreConfirmedBlockWithTxHashes::PreConfirmedBlock(block) => block.timestamp,
         };
 
         if self.unix {

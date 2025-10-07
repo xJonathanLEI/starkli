@@ -35,7 +35,7 @@ impl ClassAt {
 
         // TODO: allow custom block
         let class = provider
-            .get_class_at(BlockId::Tag(BlockTag::Pending), address)
+            .get_class_at(BlockId::Tag(BlockTag::PreConfirmed), address)
             .await?;
 
         if self.parse {
