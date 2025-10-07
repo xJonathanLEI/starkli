@@ -19,8 +19,8 @@ pub struct Call {
     #[clap(
         long,
         value_parser = BlockIdParser,
-        default_value = "pending",
-        help = "Block number, hash, or tag (latest/pending)"
+        default_value = "preconfirmed",
+        help = "Block number, hash, or tag (latest/preconfirmed)"
     )]
     block: BlockId,
     #[clap(help = "Contract address")]

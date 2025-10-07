@@ -17,7 +17,7 @@ pub struct ChainId {
     dec: bool,
     #[clap(
         default_value = "latest",
-        help = "Block number, hash, or tag (latest/pending)"
+        help = "Block number, hash, or tag (latest/preconfirmed)"
     )]
     block_id: String,
     #[clap(flatten)]

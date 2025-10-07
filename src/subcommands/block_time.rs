@@ -27,7 +27,7 @@ pub struct BlockTime {
     #[clap(
         value_parser = BlockIdParser,
         default_value = "latest",
-        help = "Block number, hash, or tag (latest/pending)"
+        help = "Block number, hash, or tag (latest/preconfirmed)"
     )]
     block_id: BlockId,
     #[clap(flatten)]

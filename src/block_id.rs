@@ -23,7 +23,7 @@ impl TypedValueParser for BlockIdParser {
 
                     if value == "latest" {
                         Ok(BlockId::Tag(BlockTag::Latest))
-                    } else if value == "pending" || value == "preconfirmed" {
+                    } else if value == "preconfirmed" {
                         Ok(BlockId::Tag(BlockTag::PreConfirmed))
                     } else if regex_block_number.is_match(value) {
                         Ok(BlockId::Number(value.parse::<u64>().map_err(|err| {
